@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParkSmart | Parking Management</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">P</span><div><b>ParkSmart</b><small>Management System</small></div></div>
+    <nav>
+      <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="entry">＋ <span>Vehicle Entry</span></button>
+      <button class="nav-link" data-page="vehicles">▤ <span>Parked Vehicles</span></button>
+      <button class="nav-link" data-page="slots">▥ <span>Parking Slots</span></button>
+      <button class="nav-link" data-page="history">◷ <span>Exit History</span></button>
+    </nav>
+    <div class="sidebar-foot"><span class="live-dot"></span> Local server running</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow">PARKING OPERATIONS</p><h1 id="page-title">Dashboard</h1></div><div class="top-right"><span id="today"></span><div class="avatar">A</div></div></header>
+    <section id="notice" class="notice hidden"></section>
+    <section id="dashboard-page" class="page">
+      <div class="welcome"><div><p class="eyebrow light">SMART PARKING OVERVIEW</p><h2>Good day, Administrator 👋</h2><p>Monitor vehicles, parking availability and daily operations.</p></div><div class="welcome-art">P</div></div>
+      <div class="stats">
+        <article class="stat-card"><div class="stat-icon purple">▥</div><p>Total slots</p><strong id="total-slots">20</strong><small>Configured parking spaces</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><p>Available slots</p><strong id="available-slots">—</strong><small>Ready for new vehicles</small></article>
+        <article class="stat-card"><div class="stat-icon orange">▣</div><p>Occupied slots</p><strong id="occupied-slots">—</strong><small>Currently in use</small></article>
+        <article class="stat-card"><div class="stat-icon blue">🚘</div><p>Parked vehicles</p><strong id="parked-count">—</strong><small>Active parking records</small></article>
+      </div>
+      <div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>Parking availability</h3><p>Live slot status</p></div><button class="text-button" data-go="slots">View all →</button></div><div id="mini-slots" class="slot-grid"></div><div class="legend"><span><i class="available-dot"></i> Available</span><span><i class="occupied-dot"></i> Occupied</span></div></article>
+      <article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Common operations</p></div></div><button class="action-card" data-go="entry"><span class="action-icon">＋</span><span><b>Register vehicle entry</b><small>Add a vehicle to a parking slot</small></span><span>›</span></button><button class="action-card" data-go="vehicles"><span class="action-icon blue-bg">▤</span><span><b>View parked vehicles</b><small>Check currently parked vehicles</small></span><span>›</span></button><button class="action-card" data-go="history"><span class="action-icon orange-bg">◷</span><span><b>Exit history</b><small>Review completed parking records</small></span><span>›</span></button></article></div>
+    </section>
+    <section id="entry-page" class="page hidden"><div class="panel form-panel"><div class="panel-head"><div><h3>Register vehicle entry</h3><p>Enter the vehicle and owner details to allocate a parking slot.</p></div></div><form id="entry-form"><div class="form-grid"><label>Vehicle registration number<input name="plate" placeholder="e.g. TN 37 AB 1234" required maxlength="20"></label><label>Vehicle type<select name="type" required><option value="">Select vehicle type</option><option>Bike</option><option>Car</option><option>Other</option></select></label><label>Owner name<input name="owner" placeholder="Enter owner's full name" required maxlength="60"></label><label>Phone number<input name="phone" placeholder="Optional contact number" maxlength="20"></label><label class="full">Available parking slot<select name="slot" id="slot-select" required><option value="">Loading slots...</option></select></label></div><div class="form-actions"><button class="primary" type="submit">Register vehicle →</button></div></form></div></section>
+    <section id="vehicles-page" class="page hidden"><div class="panel"><div class="panel-head"><div><h3>Currently parked vehicles</h3><p>Vehicles with active parking sessions</p></div><input id="vehicle-search" class="search" placeholder="Search vehicle number..."></div><div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Owner</th><th>Slot</th><th>Entry time</th><th>Action</th></tr></thead><tbody id="vehicles-body"></tbody></table></div></div></section>
+    <section id="slots-page" class="page hidden"><div class="panel"><div class="panel-head"><div><h3>Parking slot management</h3><p>20 configured spaces · status updates automatically</p></div></div><div id="all-slots" class="slot-grid large"></div><div class="legend"><span><i class="available-dot"></i> Available</span><span><i class="occupied-dot"></i> Occupied</span></div></div></section>
+    <section id="history-page" class="page hidden"><div class="panel"><div class="panel-head"><div><h3>Vehicle exit history</h3><p>Completed parking sessions and calculated charges</p></div></div><div class="table-wrap"><table><thead><tr><th>Vehicle</th><th>Owner</th><th>Slot</th><th>Entry</th><th>Exit</th><th>Fee</th></tr></thead><tbody id="history-body"></tbody></table></div><p class="hint">Demo rates: Bike ₹10/hour, Car ₹30/hour, Other ₹50/hour. Minimum charge is one hour.</p></div></section>
+    <footer>ParkSmart · Smart Parking and Vehicle Management System · College Project Demo</footer>
+  </main>
+  <script src="/assets/app.js"></script>
+</body></html>
